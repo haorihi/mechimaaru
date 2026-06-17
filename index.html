@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>めちまる — 取扱説明書</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500&amp;family=Zen+Old+Mincho&amp;display=swap');
+        body { font-family: 'Noto Serif JP', serif; }
+        .canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.1; }
+        .content { max-width: 700px; margin: 0 auto; padding: 2rem 1.5rem; }
+        .title { font-family: 'Zen Old Mincho', serif; font-size: 3.2rem; line-height: 1.05; letter-spacing: -0.02em; }
+        .section { padding: 7rem 0; border-top: 1px solid #d4c9b8; }
+        .section:first-of-type { border-top: none; }
+        .text-block { font-size: 1.02rem; line-height: 1.95; }
+        .section-title { font-size: 1.5rem; margin-bottom: 2.2rem; letter-spacing: -0.01em; }
+        .highlight { background: linear-gradient(transparent 55%, rgba(245, 158, 11, 0.14) 55%); padding: 2px 6px; }
+        strong { font-weight: 600; color: #1f1814; }
+        .detail { color: #5a4e45; font-size: 0.97rem; margin-top: 0.5rem; }
+        .muted { color: #6b5f55; }
+    </style>
+</head>
+<body class="bg-[#f8f5f0] text-[#2c2522]">
+    <div class="canvas-container"><canvas id="bg-canvas"></canvas></div>
+
+    <!-- Hero -->
+    <div class="min-h-[85vh] flex items-center justify-center pt-12">
+        <div class="content text-center px-6">
+            <div class="mb-6"><span class="text-xs tracking-[4px] opacity-50">1997.6.10</span></div>
+            <h1 class="title mb-4">めちまる</h1>
+            <p class="text-lg opacity-70 tracking-wide">取扱説明書</p>
+            <div class="mt-16 max-w-xs mx-auto">
+                <p class="text-sm leading-relaxed opacity-60">「ふーん（ハナホジ）」くらいの<br>テンションでおk！</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 導入 -->
+    <div class="section">
+        <div class="content px-8">
+            <div class="max-w-2xl mx-auto">
+                <p class="text-block">今回は、めちまるの生年月日から分かる情報をまとめた取扱説明書を作ってみました。このページは、めちまるが自分の気質を「なんかそういう設計なんだ」と静かに理解して、少しでも心がラクになるためのものです。肩の力を抜いて、本をめくるように読んでみてほしい。</p>
+                <p class="text-block mt-6">「魂」や「前世」といったスピリチュアルで深すぎる領域じゃなくて、今回はあくまで<strong>「現実的な気質やキャラクターの設計図」</strong>として、それぞれの占術が持つ得意分野を分けて使ってまする！</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 役割分担 -->
+    <div class="section">
+        <div class="content px-8">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="section-title">各占術の「役割分担」について</h2>
+                <p class="text-block mb-8">占術にはそれぞれ「得意な領域」がある。人を丸ごと一つの占術で説明しようとすると粗が出るから、今回は<strong>3つの占術で「見るべき場所」を分けて使っている</strong>。レイヤーを分けて見ることで、より現実に近い「めちまるのトリセツ」が浮かび上がってくるはず。</p>
+                <div class="space-y-10 text-block">
+                    <div>
+                        <strong>① 九星気学の役割：【行動と対人関係のパターン】</strong>
+                        <div class="detail">九星気学は、主に<strong>「日常生活での行動の初速、他人と関わるときの癖」</strong>って感じ。「何かを始めるとき、どう動くか？」「人と接するときにどういう態度を取りやすいか？」という、一番外側に見えやすいキャラクターを教えてくれるらしい。</div>
+                    </div>
+                    <div>
+                        <strong>② 四柱推命の役割：【感情のバイオリズムと体質・ストレス耐性】</strong>
+                        <div class="detail">四柱推命は、生まれ持ったエネルギー（気）のバランスから、<strong>「ストレスを感じたときにどう反応するか、感情はどう揺れ動くか、どういう体質か」</strong>を見てる感じ。社会からのプレッシャーに対して、自分の心がどうやってバランスを取ろうとするか、という「内面のエンジン」の状態を教えてくれるらしい（多分）</div>
+                    </div>
+                    <div>
+                        <strong>③ サビアン占星術の役割：【知性の使い方の癖】</strong>
+                        <div class="detail">サビアン占星術は、<strong>「物事をどう認識し、どう頭を使ってアウトプットするか」</strong>という、知性の方向性を見てるらしい...知性の方向とは... 「どんな情報に惹かれやすいか」「自分の考えをどうやって周りに表現するか」みたいな、思考の癖を教えてくれるらしいよ。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 九星気学 -->
+    <div class="section">
+        <div class="content px-8">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="section-title">1. 九星気学から見る「行動と対人関係の癖」</h2>
+                <h3 class="text-xl mb-8 opacity-80">―― アイデアは天才的。でも、周りを気にして動けなくなる？</h3>
+                
+                <div class="text-block space-y-10">
+                    <div>
+                        <strong>ひらめきは誰よりも早い（三碧木星の「雷」）</strong>
+                        <div class="detail">「これ面白そう！」「次はこれが流行るかも！」と、直感で面白いアイデアを思いつくのが人一倍早いタイプ。スタートダッシュのエネルギーはとても強いらしい。イメージは雷だね！<br>ドーーーン！！！どわーーーー！！！！って感じ！<br>4kqもコレやね！</div>
+                    </div>
+                    
+                    <div>
+                        <strong>でも、いざ動こうとするとブレーキがかかる（四緑木星の「風」）</strong>
+                        <div class="detail">風が隙間にスッと入り込むように、周りの空気を察知する能力がすごく高い。だから「これをやったら、周りの人はどう思うかな」「嫌われたら嫌だな」と、動き出す直前で急ブレーキをかけてしまいがち、らしい！<br>「重いと思われてないかな...」「釣り合ってるかな...」<br>まさしく！！！</div>
+                    </div>
+                    
+                    <div class="pt-8 border-t border-[#d4c9b8]">
+                        <strong>ここから分かるめちまるの特性：</strong><br><br>
+                        <span class="highlight">「頭の中でアクセルとブレーキを同時に踏んでしまい、何も行動していないのに、考えるだけでめちゃくちゃ疲れてしまう」</span>という癖があるみたい。周りを気にする「優しい風」が、せっかくの「ひらめきの雷」を止めてしまいがち、というデータが出ているよ。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 四柱推命 -->
+    <div class="section">
+        <div class="content px-8">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="section-title">2. 四柱推命から見る「感情と体質の癖」</h2>
+                <h3 class="text-xl mb-8 opacity-80">―― 周りに合わせすぎて干からびると、突然「リセット」したくなる？</h3>
+                
+                <div class="text-block space-y-10">
+                    <div>
+                        <strong>本質は「静かなオアシスの水」</strong>
+                        <div class="detail">本来は一人で静かに過ごしたり、好きなことを深掘りしたりして、エネルギーを充電するタイプ。</div>
+                    </div>
+                    
+                    <div>
+                        <strong>周りは「ジリジリ照りつける太陽」</strong>
+                        <div class="detail">他人の期待や「有能で明るく、完璧な人でいなきゃ」という社会的なプレッシャーが常に強めに当たっているらしい。</div>
+                    </div>
+                    
+                    <div class="pt-8 border-t border-[#d4c9b8]">
+                        <strong>ここから分かるめちまるの特性：</strong><br><br>
+                        <span class="highlight">「周りの期待に応えようと、自分の中のオアシスの水（エネルギー）を限界まで使い果たしてしまいがち」</span>らしいね。<br><br>
+                        さらに、心の中に「急な地殻変動」が起きやすい生まれ（丑未の冲）でもあるから、水がカラカラに干からびると、自分を守るために<strong>突然すべてをリセット（連絡を絶つ、急に仕事を辞めるなど）したくなる</strong>傾向があるらしい。実際のところは知らないけどね！！ネ、、ネットでそう書いてあっただけだもん！！！！
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- サビアン -->
+    <div class="section">
+        <div class="content px-8">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="section-title">3. サビアン占星術から見る「知性の癖」</h2>
+                <h3 class="text-xl mb-8 opacity-80">―― 本物をじっくり知りたいけれど、器用貧乏になりがち？</h3>
+                
+                <div class="text-block space-y-10">
+                    <div>
+                        <strong>一生モノの本物を深く知りたい（19度：大きな古典書物）</strong>
+                        <div class="detail">流行りの薄い情報や、SNSでバズっているだけの軽い言葉に、心の底ではあまり惹かれないらしい。何年も残るような本質的な知識を、じっくり深めたい欲求を持っている、とのことで、、、シランケド</div>
+                    </div>
+                    
+                    <div>
+                        <strong>でもスマートに合わせるのも得意（20度：カフェテリア）</strong>
+                        <div class="detail">周りのニーズに合わせて、手持ちの知識を分かりやすくアレンジして見せたり、器用に何でもこなしたりするのも得意、らしいヨ。</div>
+                    </div>
+                    
+                    <div class="pt-8 border-t border-[#d4c9b8]">
+                        <strong>ここから分かるめちまるの特性：</strong><br><br>
+                        <span class="highlight">「何でもスマートにこなせる『器用さ』はあるけれど、周りに合わせすぎると『自分はただの器用貧乏で中身がないんじゃないか』という虚しさに襲われやすい」</span>らしい。<br><br>
+                        本当に欲しいのは「一つのことを深く突き詰める時間」なのに、ついつい周りのために便利な役割を引き受けちゃう、というジレンマがあるらしい。本当のところは知らないけどね！！！
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 心がラクになる習慣 -->
+    <div class="section">
+        <div class="content px-8">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="section-title mb-10">めちまるに提案する「心がラクになる習慣」</h2>
+                <p class="text-block mb-8 muted">今まで書いた特性が当たってる当たってないは一旦置いといて...これらの特性を踏まえて、日常のエネルギーを上手にコントロールするための、心が「上がる行動」と「下がる行動」をまとめてみたンゴ！</p>
+                
+                <div class="space-y-14">
+                    <div>
+                        <div class="text-sm tracking-widest mb-4 opacity-60">🌟 これをやると楽になるよ（品が上がる行動）</div>
+                        <div class="text-block space-y-8">
+                            <div>
+                                <strong>スマホオフの「静寂タイム」を1日30分だけ作る</strong>
+                                <div class="detail">他人の言葉やSNSの情報から毎日少しだけ完全に離れることで、オアシスの水（エネルギー）が戻ってくるらしい。<br>やはり...ドパ避け界隈。。。か？</div>
+                            </div>
+                            <div>
+                                <strong>「今すぐ返信する」のをやめてみる</strong>
+                                <div class="detail">メッセージが来ても、あえて1時間ほど寝かせてから返す。自分のペースを保つだけで、心にゆとりが生まれるらしい。<br>相手にもよるが、返信のたびに恐らく「相手の感じ方」を気にするからそれで労力使っている説はありけりかもね！<br>自分も、返信するときに相手の様子、いや、返信に限らず相手の声色、言葉、仕草の変化から様子を探っちゃうところあるから分かりみが深い</div>
+                            </div>
+                            <div>
+                                <strong>小さな「NO」を日頃から小出しにする</strong>
+                                <div class="detail">笑顔で無理に引き受け続けて最後に自爆する前に、「今回はちょっと難しい」と真面目な顔で早めに断る習慣をつけるのがオススメらしい、、、が、<br>これに関してはなんとなくできてそうな希ガス</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="text-sm tracking-widest mb-4 opacity-60">⚠️ これをやるとすり減るから気をつけて（品が下がる行動）</div>
+                        <div class="text-block space-y-8">
+                            <div>
+                                <strong>限界まで我慢してからの「突然のシャットダウン」</strong>
+                                <div class="detail">我慢に我慢を重ねて、最後に対話もせず急に音信不通になるのは、、、実際にやってたか分からん！<br>ダメとかって話じゃなくて、メンタルダウンが進む、つまりは、めちまるの中の水が濁り続けるとこういう行為になりやすいっぽい！多分</div>
+                            </div>
+                            <div>
+                                <strong>「こんなに尽くしてあげたのに」という被害者意識</strong>
+                                <div class="detail">相手の期待に応えすぎて、お返しがないと「どうせ私なんて」と不機嫌アピールをするのは、メンタルダウンするっぽい、、が<br>これに関しては実際どうなのか分からんからスルーしまぷ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- さいごに -->
+    <div class="section pb-24">
+        <div class="content px-8 text-center">
+            <div class="max-w-md mx-auto">
+                <p class="text-xl leading-relaxed">めっちゃ雑にまとめると、めちまるは<br><strong>「まず自分のコップの水を満たすこと」</strong><br>が何より大切っぽい！！</p>
+                
+                <p class="mt-8 text-sm opacity-70 leading-relaxed">他人のために自分のエネルギーを使い果たして干からびるんじゃなくて、「自分のコップから溢れた分だけ周りにあげる」くらいのスタンスでいるのが、一番生きやすくて、勝手に魅力が出るバランスらしい！</p>
+                
+                <div class="mt-12 text-xs tracking-widest opacity-40">まじで知らんけどね！！！！！！！</div>
+                <div class="mt-8 text-xs opacity-30">以上、しかでした！！バイチ！</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let scene, camera, renderer, particles;
+        function initThree() {
+            const canvas = document.getElementById('bg-canvas');
+            renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 6;
+            const geometry = new THREE.BufferGeometry();
+            const count = 800;
+            const positions = new Float32Array(count * 3);
+            const velocities = new Float32Array(count * 3);
+            for (let i = 0; i < count * 3; i += 3) {
+                positions[i] = (Math.random() - 0.5) * 14;
+                positions[i + 1] = (Math.random() - 0.5) * 14;
+                positions[i + 2] = (Math.random() - 0.5) * 10;
+                velocities[i] = (Math.random() - 0.5) * 0.005;
+                velocities[i + 1] = (Math.random() - 0.5) * 0.005;
+                velocities[i + 2] = (Math.random() - 0.5) * 0.0025;
+            }
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('velocity', new THREE.BufferAttribute(velocities, 3));
+            const material = new THREE.PointsMaterial({ size: 0.02, transparent: true, opacity: 0.38, color: 0x8a7f72, blending: THREE.AdditiveBlending });
+            particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+            animate();
+        }
+        function animate() {
+            requestAnimationFrame(animate);
+            if (particles) {
+                const pos = particles.geometry.attributes.position;
+                const vel = particles.geometry.attributes.velocity;
+                for (let i = 0; i < pos.count; i++) {
+                    const i3 = i * 3;
+                    pos.array[i3] += vel.array[i3];
+                    pos.array[i3 + 1] += vel.array[i3 + 1];
+                    pos.array[i3 + 2] += vel.array[i3 + 2];
+                    if (pos.array[i3] > 7) pos.array[i3] = -7;
+                    if (pos.array[i3] < -7) pos.array[i3] = 7;
+                    if (pos.array[i3 + 1] > 7) pos.array[i3 + 1] = -7;
+                    if (pos.array[i3 + 1] < -7) pos.array[i3 + 1] = 7;
+                }
+                pos.needsUpdate = true;
+                particles.rotation.y = Date.now() * 0.000018;
+            }
+            renderer.render(scene, camera);
+        }
+        window.onload = () => { initThree(); };
+    </script>
+</body>
+</html>
